@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PangaDev - Roblox Scripter Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .contact {
+            font-size: 1.1em;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            border-radius: 25px;
+            margin-top: 10px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 40px 0;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 15px;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .script-block {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            border-left: 5px solid #ffd700;
+        }
+
+        .script-desc {
+            margin-bottom: 15px;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .features {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .features li {
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+        }
+
+        .highlight {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        pre {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: #f8f8f2;
+            font-family: 'Consolas', 'Monaco', monospace;
+            line-height: 1.5;
+            margin-top: 15px;
+            white-space: pre;
+            font-size: 14px;
+            max-height: 400px;
+            position: relative;
+        }
+
+        pre::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, #1e1e1e);
+            pointer-events: none;
+        }
+
+        .code-container {
+            position: relative;
+        }
+
+        .copy-button {
+            position: absolute;
+            top: 25px;
+            right: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .copy-button:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+
+        .copy-button.copied {
+            background: #2196F3;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+
+            pre {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 PangaDev</h1>
+            <div class="subtitle">Professional Roblox Scripter</div>
+            <div class="contact">📧 Discord: <strong>@pangadev</strong></div>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">3+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">⚡</div>
+                <div class="stat-label">Fast Delivery</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">💬</div>
+                <div class="stat-label">Clear Communication</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">✓</div>
+                <div class="stat-label">Clean Code</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💼 About Me</h2>
+            <p style="font-size: 1.1em; line-height: 1.8;">
+                I'm a <span class="highlight">dedicated Roblox scripter</span> with over 3 years of experience creating efficient, 
+                well-documented systems. I specialize in <span class="highlight">gameplay mechanics</span>, 
+                <span class="highlight">admin systems</span>, and <span class="highlight">data management</span>. 
+                My code is always clean, optimized, and easy to maintain. I pride myself on 
+                <span class="highlight">fast turnaround times</span> and <span class="highlight">excellent communication</span> 
+                throughout the development process.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>🔥 Featured Project - Advanced Shop System (200+ Lines)</h2>
+            <div class="script-block">
+                <h3>🛒 Complete Shop System with Data Persistence</h3>
+                <div class="script-desc">A fully-featured shop system with currency management, purchase validation, and automatic data saving.</div>
+                <ul class="features">
+                    <li>Multi-currency support (Coins & Gems)</li>
+                    <li>DataStore integration with auto-save</li>
+                    <li>Purchase history tracking</li>
+                    <li>Admin commands for currency management</li>
+                    <li>Error handling and validation</li>
+                    <li>Easily expandable item catalog</li>
+                </ul>
+                <pre>--[[
+    ADVANCED SHOP SYSTEM WITH DATA PERSISTENCE
+    Place this script in ServerScriptService
+    
+    Features:
+    - Multi-currency support (Coins & Gems)
+    - Purchase validation and history
+    - DataStore integration with auto-save
+    - Admin commands for testing
+    - Expandable item catalog
+]]
+
+local DataStoreService = game:GetService("DataStoreService")
+local Players = game:GetService("Players")
+
+local PlayerDataStore = DataStoreService:GetDataStore("PlayerShopData_v1")
+
+-- Configuration
+local AUTO_SAVE_INTERVAL = 180
+local DEFAULT_STARTING_COINS = 1000
+local DEFAULT_STARTING_GEMS = 50
+
+-- Shop Items Catalog
+local SHOP_ITEMS = {
+    speed_boost = {
+        Name = "Speed Boost",
+        Price = 500,
+        Currency = "Coins",
+        Effect = function(player)
+            if player.Character then
+                local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+                if humanoid then
+                    humanoid.WalkSpeed = 32
+                end
+            end
+        end
+    },
+    jump_boost = {
+        Name = "Jump Boost",
+        Price = 750,
+        Currency = "Coins",
+        Effect = function(player)
+            if player.Character then
+                local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+                if humanoid then
+                    humanoid.JumpPower = 100
+                    humanoid.UseJumpPower = true
+                end
+            end
+        end
+    },
+    health_boost = {
+        Name = "Health Boost",
+        Price = 1000,
+        Currency = "Coins",
+        Effect = function(player)
+            if player.Character then
+                local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+                if humanoid then
+                    humanoid.MaxHealth = 200
+                    humanoid.Health = 200
+                end
+            end
+        end
+    },
+    premium_speed = {
+        Name = "Premium Speed",
+        Price = 100,
+        Currency = "Gems",
+        Effect = function(player)
+            if player.Character then
+                local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+                if humanoid then
+                    humanoid.WalkSpeed = 50
+                end
+            end
+        end
+    },
+    gem_pack_small = {
+        Name = "Small Gem Pack",
+        Price = 5000,
+        Currency = "Coins",
+        Effect = function(player)
+            local data = playerData[player.UserId]
+            if data then
+                data.Gems = data.Gems + 25
+                updateLeaderboard(player)
+            end
+        end
+    }
+}
+
+local playerData = {}
+
+local function getDefaultData()
+    return {
+        Coins = DEFAULT_STARTING_COINS,
+        Gems = DEFAULT_STARTING_GEMS,
+        PurchaseHistory = {},
+        TotalSpent = {
+            Coins = 0,
+            Gems = 0
+        }
+    }
+end
+
+local function loadPlayerData(player)
+    local userId = player.UserId
+    local success, data = pcall(function()
+        return PlayerDataStore:GetAsync("Player_" .. userId)
+    end)
+    
+    if success and data then
+        playerData[userId] = data
+        print("[SHOP] Loaded data for " .. player.Name)
+    else
+        playerData[userId] = getDefaultData()
+        print("[SHOP] Created new data for " .. player.Name)
+    end
+    
+    return playerData[userId]
+end
+
+local function savePlayerData(player)
+    local userId = player.UserId
+    if not playerData[userId] then return end
+    
+    local success, err = pcall(function()
+        PlayerDataStore:SetAsync("Player_" .. userId, playerData[userId])
+    end)
+    
+    if success then
+        print("[SHOP] Saved data for " .. player.Name)
+    else
+        warn("[SHOP] Failed to save: " .. tostring(err))
+    end
+end
+
+local function updateLeaderboard(player)
+    local data = playerData[player.UserId]
+    if not data then return end
+    
+    local leaderstats = player:FindFirstChild("leaderstats")
+    if leaderstats then
+        local coins = leaderstats:FindFirstChild("Coins")
+        local gems = leaderstats:FindFirstChild("Gems")
+        
+        if coins then coins.Value = data.Coins end
+        if gems then gems.Value = data.Gems end
+    end
+end
+
+local function createLeaderstats(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+    
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"
+    coins.Value = playerData[player.UserId].Coins
+    coins.Parent = leaderstats
+    
+    local gems = Instance.new("IntValue")
+    gems.Name = "Gems"
+    gems.Value = playerData[player.UserId].Gems
+    gems.Parent = leaderstats
+end
+
+local function canAfford(player, itemId)
+    local item = SHOP_ITEMS[itemId]
+    local data = playerData[player.UserId]
+    
+    if not item or not data then return false end
+    
+    if item.Currency == "Coins" then
+        return data.Coins >= item.Price
+    elseif item.Currency == "Gems" then
+        return data.Gems >= item.Price
+    end
+    
+    return false
+end
+
+local function processPurchase(player, itemId)
+    local item = SHOP_ITEMS[itemId]
+    local data = playerData[player.UserId]
+    
+    if not item or not data then
+        return false, "Invalid item or player data"
+    end
+    
+    if not canAfford(player, itemId) then
+        return false, "Insufficient " .. item.Currency
+    end
+    
+    if item.Currency == "Coins" then
+        data.Coins = data.Coins - item.Price
+        data.TotalSpent.Coins = data.TotalSpent.Coins + item.Price
+    elseif item.Currency == "Gems" then
+        data.Gems = data.Gems - item.Price
+        data.TotalSpent.Gems = data.TotalSpent.Gems + item.Price
+    end
+    
+    table.insert(data.PurchaseHistory, {
+        ItemId = itemId,
+        ItemName = item.Name,
+        Price = item.Price,
+        Currency = item.Currency,
+        Timestamp = os.time()
+    })
+    
+    if item.Effect then
+        item.Effect(player)
+    end
+    
+    updateLeaderboard(player)
+    
+    print("[SHOP] " .. player.Name .. " purchased " .. item.Name)
+    return true, "Purchased " .. item.Name
+end
+
+local function addCurrency(player, currencyType, amount)
+    local data = playerData[player.UserId]
+    if not data then return false end
+    
+    if currencyType == "Coins" then
+        data.Coins = data.Coins + amount
+    elseif currencyType == "Gems" then
+        data.Gems = data.Gems + amount
+    else
+        return false
+    end
+    
+    updateLeaderboard(player)
+    return true
+end
+
+Players.PlayerAdded:Connect(function(player)
+    loadPlayerData(player)
+    createLeaderstats(player)
+    
+    player.Chatted:Connect(function(message)
+        local args = message:split(" ")
+        local cmd = args[1]
+        
+        if cmd == ":addcoins" and #args >= 2 then
+            local amount = tonumber(args[2])
+            if amount then
+                addCurrency(player, "Coins", amount)
+            end
+        elseif cmd == ":addgems" and #args >= 2 then
+            local amount = tonumber(args[2])
+            if amount then
+                addCurrency(player, "Gems", amount)
+            end
+        elseif cmd == ":buy" and #args >= 2 then
+            processPurchase(player, args[2])
+        elseif cmd == ":shophelp" then
+            print("=== SHOP COMMANDS ===")
+            print(":addcoins [amount]")
+            print(":addgems [amount]")
+            print(":buy [item_id]")
+            print("\nAvailable Items:")
+            for id, item in pairs(SHOP_ITEMS) do
+                print(id .. " - " .. item.Name)
+            end
+        end
+    end)
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+    savePlayerData(player)
+    playerData[player.UserId] = nil
+end)
+
+spawn(function()
+    while true do
+        wait(AUTO_SAVE_INTERVAL)
+        for _, player in ipairs(Players:GetPlayers()) do
+            savePlayerData(player)
+        end
+        print("[SHOP] Auto-saved all player data")
+    end
+end)
+
+game:BindToClose(function()
+    for _, player in ipairs(Players:GetPlayers()) do
+        savePlayerData(player)
+    end
+    wait(2)
+end)
+
+print("Advanced Shop System Loaded")
+print("Commands: :shophelp")</pre>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>⚡ Quick Scripts Showcase</h2>
+            
+            <div class="script-block">
+                <h3>1️⃣ Smart Proximity Prompt System</h3>
+                <div class="script-desc">Dynamic proximity prompts with cooldowns and customizable interactions.</div>
+                <ul class="features">
+                    <li>Per-player cooldown system</li>
+                    <li>Easy configuration</li>
+                    <li>Automatic prompt creation</li>
+                </ul>
+                <pre>--[[
+    SMART PROXIMITY PROMPT SYSTEM
+    Place this script in a Part
+    
+    Features:
+    - Per-player cooldown system
+    - Easy configuration
+    - Automatic prompt creation
+]]
+
+local part = script.Parent
+local Players = game:GetService("Players")
+
+local COOLDOWN_TIME = 5
+local PROMPT_TEXT = "Interact"
+local HOLD_DURATION = 0.5
+
+local prompt = part:FindFirstChild("ProximityPrompt")
+if not prompt then
+    prompt = Instance.new("ProximityPrompt")
+    prompt.Parent = part
+end
+
+prompt.ActionText = PROMPT_TEXT
+prompt.HoldDuration = HOLD_DURATION
+prompt.MaxActivationDistance = 10
+
+local playerCooldowns = {}
+
+local function isOnCooldown(player)
+    local lastUse = playerCooldowns[player.UserId]
+    if not lastUse then return false end
+    return (os.clock() - lastUse) < COOLDOWN_TIME
+end
+
+prompt.Triggered:Connect(function(player)
+    if isOnCooldown(player) then
+        local timeLeft = COOLDOWN_TIME - (os.clock() - playerCooldowns[player.UserId])
+        print(player.Name .. " must wait " .. math.ceil(timeLeft) .. " seconds")
+        return
+    end
+    
+    playerCooldowns[player.UserId] = os.clock()
+    
+    print(player.Name .. " used proximity prompt!")
+    
+    local leaderstats = player:FindFirstChild("leaderstats")
+    if leaderstats then
+        local points = leaderstats:FindFirstChild("Points")
+        if points then
+            points.Value = points.Value + 10
+        end
+    end
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+    playerCooldowns[player.UserId] = nil
+end)</pre>
+            </div>
+
+            <div class="script-block">
+                <h3>2️⃣ Advanced Leaderboard System</h3>
+                <div class="script-desc">Multi-stat leaderboard with automatic updates and data persistence.</div>
+                <ul class="features">
+                    <li>Multiple stat tracking</li>
+                    <li>DataStore integration</li>
+                    <li>Helper functions</li>
+                </ul>
+                <pre>--[[
+    ADVANCED LEADERBOARD SYSTEM
+    Place this script in ServerScriptService
+    
+    Features:
+    - Multiple stat tracking
+    - DataStore integration
+    - Helper functions for stat management
+]]
+
+local DataStoreService = game:GetService("DataStoreService")
+local Players = game:GetService("Players")
+
+local PlayerStats = DataStoreService:GetDataStore("PlayerStatsV1")
+
+local DEFAULT_STATS = {
+    {Name = "Points", Default = 0},
+    {Name = "Coins", Default = 100},
+    {Name = "Level", Default = 1}
+}
+
+local function loadStats(player)
+    local userId = player.UserId
+    local success, data = pcall(function()
+        return PlayerStats:GetAsync("Player_" .. userId)
+    end)
+    
+    return success and data or nil
+end
+
+local function saveStats(player)
+    local leaderstats = player:FindFirstChild("leaderstats")
+    if not leaderstats then return end
+    
+    local data = {}
+    for _, stat in ipairs(leaderstats:GetChildren()) do
+        data[stat.Name] = stat.Value
+    end
+    
+    pcall(function()
+        PlayerStats:SetAsync("Player_" .. player.UserId, data)
+    end)
+end
+
+local function setupLeaderstats(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+    
+    local savedData = loadStats(player)
+    
+    for _, statConfig in ipairs(DEFAULT_STATS) do
+        local stat = Instance.new("IntValue")
+        stat.Name = statConfig.Name
+        stat.Value = savedData and savedData[statConfig.Name] or statConfig.Default
+        stat.Parent = leaderstats
+    end
+end
+
+local function addStat(player, statName, amount)
+    local leaderstats = player:FindFirstChild("leaderstats")
+    if leaderstats then
+        local stat = leaderstats:FindFirstChild(statName)
+        if stat then
+            stat.Value = stat.Value + amount
+            return true
+        end
+    end
+    return false
+end
+
+Players.PlayerAdded:Connect(setupLeaderstats)
+
+Players.PlayerRemoving:Connect(function(player)
+    saveStats(player)
+end)
+
+spawn(function()
+    while true do
+        wait(180)
+        for _, player in ipairs(Players:GetPlayers()) do
+            saveStats(player)
+        end
+    end
+end)
+
+print("Leaderboard System Active")</pre>
+            </div>
+
+            <div class="script-block">
+                <h3>3️⃣ Zone Detection System</h3>
+                <div class="script-desc">Efficient region detection with callbacks for player entry/exit events.</div>
+                <ul class="features">
+                    <li>Multiple zone support</li>
+                    <li>Event-based callbacks</li>
+                    <li>Low performance overhead</li>
+                </ul>
+                <pre>--[[
+    ZONE DETECTION SYSTEM
+    Place this script in ServerScriptService
+    
+    Features:
+    - Multiple zone support
+    - Event callbacks for entry/exit
+    - Continuous effects while in zone
+]]
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local ZONES = {
+    SafeZone = {
+        Part = workspace:WaitForChild("SafeZone"),
+        OnEnter = function(player)
+            print(player.Name .. " entered safe zone")
+            if player.Character then
+                local humanoid = player.Character:FindFirstChild("Humanoid")
+                if humanoid then
+                    humanoid.Health = humanoid.MaxHealth
+                end
+            end
+        end,
+        OnExit = function(player)
+            print(player.Name .. " left safe zone")
+        end
+    },
+    
+    DangerZone = {
+        Part = workspace:WaitForChild("DangerZone"),
+        OnEnter = function(player)
+            print(player.Name .. " entered danger zone")
+        end,
+        OnExit = function(player)
+            print(player.Name .. " left danger zone")
+        end,
+        WhileInside = function(player)
+            if player.Character then
+                local humanoid = player.Character:FindFirstChild("Humanoid")
+                if humanoid and humanoid.Health > 0 then
+                    humanoid:TakeDamage(1)
+                end
+            end
+        end
+    }
+}
+
+local playersInZones = {}
+
+local function isInZone(position, zonePart)
+    local rel = zonePart.CFrame:PointToObjectSpace(position)
+    local size = zonePart.Size / 2
+    return math.abs(rel.X) <= size.X and 
+           math.abs(rel.Y) <= size.Y and 
+           math.abs(rel.Z) <= size.Z
+end
+
+RunService.Heartbeat:Connect(function()
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player.Character then
+            local rootPart = player.Character:FindFirstChild("HumanoidRootPart")
+            if rootPart then
+                local position = rootPart.Position
+                
+                for zoneName, zoneData in pairs(ZONES) do
+                    if not playersInZones[player] then
+                        playersInZones[player] = {}
+                    end
+                    
+                    local wasInZone = playersInZones[player][zoneName]
+                    local isNowInZone = isInZone(position, zoneData.Part)
+                    
+                    if isNowInZone and not wasInZone then
+                        playersInZones[player][zoneName] = true
+                        if zoneData.OnEnter then
+                            zoneData.OnEnter(player)
+                        end
+                    elseif not isNowInZone and wasInZone then
+                        playersInZones[player][zoneName] = false
+                        if zoneData.OnExit then
+                            zoneData.OnExit(player)
+                        end
+                    elseif isNowInZone and zoneData.WhileInside then
+                        zoneData.WhileInside(player)
+                    end
+                end
+            end
+        end
+    end
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+    playersInZones[player] = nil
+end)
+
+print("Zone Detection System Active")</pre>
+            </div>
+
+            <div class="script-block">
+                <h3>4️⃣ Tool Cooldown Handler</h3>
+                <div class="script-desc">Universal tool cooldown system with visual feedback support.</div>
+                <ul class="features">
+                    <li>Per-tool cooldown tracking</li>
+                    <li>Easy integration with any tool</li>
+                    <li>Prevents spam and exploits</li>
+                </ul>
+                <pre>--[[
+    TOOL COOLDOWN HANDLER
+    Place this script in your Tool
+    
+    Features:
+    - Per-player cooldown tracking
+    - Easy integration
+    - Visual feedback support
+]]
+
+local tool = script.Parent
+local COOLDOWN_TIME = 2
+
+local cooldowns = {}
+
+local function canUse(player)
+    local lastUse = cooldowns[player.UserId]
+    if not lastUse then return true end
+    return (os.clock() - lastUse) >= COOLDOWN_TIME
+end
+
+local function setOnCooldown(player)
+    cooldowns[player.UserId] = os.clock()
+end
+
+tool.Activated:Connect(function()
+    local player = tool.Parent.Parent
+    if not player or not player:IsA("Player") then return end
+    
+    if not canUse(player) then
+        local timeLeft = COOLDOWN_TIME - (os.clock() - cooldowns[player.UserId])
+        print("Cooldown: " .. math.ceil(timeLeft) .. "s")
+        return
+    end
+    
+    setOnCooldown(player)
+    
+    -- Your tool action here
+    print(player.Name .. " used " .. tool.Name)
+    
+    -- Example: Fire a projectile, deal damage, etc.
+    local character = player.Character
+    if character then
+        local humanoid = character:FindFirstChild("Humanoid")
+        if humanoid then
+            -- Do something
+        end
+    end
+end)
+
+game.Players.PlayerRemoving:Connect(function(player)
+    cooldowns[player.UserId] = nil
+end)</pre>
+            </div>
+
+            <div class="script-block">
+                <h3>5️⃣ Teleport Pad System</h3>
+                <div class="script-desc">Smooth teleportation system with visual effects and configuration.</div>
+                <ul class="features">
+                    <li>Multiple teleport destinations</li>
+                    <li>Visual effect integration</li>
+                    <li>Cooldown protection</li>
+                </ul>
+                <pre>--[[
+    TELEPORT PAD SYSTEM
+    Place this script in a Part (the teleport pad)
+    
+    Features:
+    - Smooth teleportation
+    - Visual effects
+    - Cooldown system
+]]
+
+local pad = script.Parent
+local destinationPart = workspace:WaitForChild("TeleportDestination")
+
+local COOLDOWN_TIME = 3
+local TELEPORT_EFFECT_COLOR = Color3.fromRGB(0, 255, 255)
+
+local playerCooldowns = {}
+
+pad.Touched:Connect(function(hit)
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if not humanoid then return end
+    
+    local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+    if not player then return end
+    
+    local lastTeleport = playerCooldowns[player.UserId]
+    if lastTeleport and (os.clock() - lastTeleport) < COOLDOWN_TIME then
+        return
+    end
+    
+    playerCooldowns[player.UserId] = os.clock()
+    
+    -- Visual effect
+    local effect = Instance.new("Part")
+    effect.Shape = Enum.PartType.Ball
+    effect.Size = Vector3.new(5, 5, 5)
+    effect.Color = TELEPORT_EFFECT_COLOR
+    effect.Material = Enum.Material.Neon
+    effect.Anchored = true
+    effect.CanCollide = false
+    effect.Transparency = 0.5
+    effect.Position = hit.Parent.HumanoidRootPart.Position
+    effect.Parent = workspace
+    
+    game:GetService("Debris"):AddItem(effect, 0.5)
+    
+    -- Teleport
+    local rootPart = hit.Parent:FindFirstChild("HumanoidRootPart")
+    if rootPart then
+        rootPart.CFrame = destinationPart.CFrame + Vector3.new(0, 3, 0)
+        
+        -- Destination effect
+        local destEffect = effect:Clone()
+        destEffect.Position = rootPart.Position
+        destEffect.Parent = workspace
+        game:GetService("Debris"):AddItem(destEffect, 0.5)
+    end
+    
+    print(player.Name .. " teleported")
+end)
+
+game.Players.PlayerRemoving:Connect(function(player)
+    playerCooldowns[player.UserId] = nil
+end)</pre>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎯 Why Hire Me?</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">⚡ Fast Delivery</h3>
+                    <p>I work efficiently and deliver quality code quickly without cutting corners. Most projects completed within days.</p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">💬 Clear Communication</h3>
+                    <p>Regular updates and quick responses via Discord throughout the project. You'll always know what's happening.</p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">📚 Well-Documented</h3>
+                    <p>Every script includes detailed comments and instructions for easy implementation and future modifications.</p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">🔧 Maintainable Code</h3>
+                    <p>Clean, organized code that's easy to modify and expand in the future. No spaghetti code here.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="text-align: center;">
+            <h2>📬 Let's Work Together!</h2>
+            <p style="font-size: 1.2em; margin: 20px 0;">Ready to bring your game to life? Contact me on Discord!</p>
+            <div style="background: #ffd700; color: #333; padding: 20px; border-radius: 10px; display: inline-block; margin-top: 20px;">
+                <div style="font-size: 1.5em; font-weight: bold;">@pangadev</div>
+            </div>
+            <p style="margin-top: 20px; opacity: 0.8;">Available for commissions • Fast response time • Professional service</p>
+        </div>
+    </div>
+</body>
+</html>
